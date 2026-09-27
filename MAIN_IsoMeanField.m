@@ -1,14 +1,17 @@
 % change the name of config file for the run
 configName_woExt = 'CC';
+%configName_woExt = 'CC3Phase';
+%configName_woExt = 'CC_Real'
+configName_woExt = 'TwoFields';
 %%%%%%%%%%%%%%%%%
-single_vfs_on = 1; % 
+single_vfs_on = 0; % 
 % for single vfs, cI = -1 -> last cI in the config file. Other values can
 % be added
 cIs = [-1];
-%cIs = [0.32, 0.44, -1];
+cIs = [0.32, 0.44, -1];
 
 %%%%%%%%%%%%%%%%%
-all_vfs_on = 0; %
+all_vfs_on = 1; %
 % creates the plots and for each method runs over all cIs
 
 

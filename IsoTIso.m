@@ -503,21 +503,21 @@ classdef IsoTIso
             if (hasTA)
                 % muL_cLzn_czl_EL_nuL_dzmnuL
                 header{cntr} = 'muL'; headerLatex{cntr} = '\mu_L'; cntr = cntr + 1;
-                header{cntr} = 'cLzn'; headerLatex{cntr} = 'n'; cntr = cntr + 1;
-                header{cntr} = 'czl'; headerLatex{cntr} = 'l'; cntr = cntr + 1;
+                header{cntr} = 'cLLn'; headerLatex{cntr} = 'n'; cntr = cntr + 1;
+                header{cntr} = 'cTLl'; headerLatex{cntr} = 'l'; cntr = cntr + 1;
                 header{cntr} = 'EL'; headerLatex{cntr} = 'E_L'; cntr = cntr + 1;
                 header{cntr} = 'nuL'; headerLatex{cntr} = '\nu_L'; cntr = cntr + 1;
-                header{cntr} = 'dzmnuL'; headerLatex{cntr} = 'd_{L,z}'; cntr = cntr + 1;
+                header{cntr} = 'dTLmnuL'; headerLatex{cntr} = 'd_{TL}'; cntr = cntr + 1;
             end
 
             if (hasThermal_abcd)
                 % c_d_d3D
-                header{cntr} = 'c'; headerLatex{cntr} = 'c'; cntr = cntr + 1;
-                header{cntr} = 'd'; headerLatex{cntr} = 'd'; cntr = cntr + 1;
+                header{cntr} = 'cTt'; headerLatex{cntr} = 'c_{Tt}'; cntr = cntr + 1;
+                header{cntr} = 'dTt'; headerLatex{cntr} = 'd_{Tt}'; cntr = cntr + 1;
                 header{cntr} = 'd3D'; headerLatex{cntr} = 'd^{3D}'; cntr = cntr + 1;
                 if (hasTA)
                     % cL_d3DL
-                    header{cntr} = 'cL'; headerLatex{cntr} = 'c_L'; cntr = cntr + 1;
+                    header{cntr} = 'cLt'; headerLatex{cntr} = 'c_{Lt}'; cntr = cntr + 1;
                     header{cntr} = 'd3DL'; headerLatex{cntr} = 'd_L^{3D}'; cntr = cntr + 1;
                 end
             end
@@ -599,29 +599,36 @@ classdef IsoTIso
             %A_K_mu_muL
             header{cntr} = 'AK'; headerLatex{cntr} = 'A_K'; cntr = cntr + 1;
             header{cntr} = 'Amu'; headerLatex{cntr} = 'A_{\mu}'; cntr = cntr + 1;
+            header{cntr} = 'ATT11'; headerLatex{cntr} = 'A_{TT,11}'; cntr = cntr + 1;
+            header{cntr} = 'ATT12'; headerLatex{cntr} = 'A_{TT,12}'; cntr = cntr + 1;
             if (hasTA)
                 header{cntr} = 'AmuL'; headerLatex{cntr} = 'A_{\mu_L}'; cntr = cntr + 1;
             end
             %B_K_mu_muL
             header{cntr} = 'BK'; headerLatex{cntr} = 'B_K'; cntr = cntr + 1;
             header{cntr} = 'Bmu'; headerLatex{cntr} = 'B_{\mu}'; cntr = cntr + 1;
+            header{cntr} = 'BTT11'; headerLatex{cntr} = 'B_{TT,11}'; cntr = cntr + 1;
+            header{cntr} = 'BTT12'; headerLatex{cntr} = 'B_{TT,12}'; cntr = cntr + 1;
             if (hasTA)
                 header{cntr} = 'BmuL'; headerLatex{cntr} = 'B_{\mu_L}'; cntr = cntr + 1;
             end
+            jNames = {'L', 't'};
             if (hasTA)
+                zs = jNames{1};
                 % az_bz_bLz_BLz;
-                header{cntr} = 'az'; headerLatex{cntr} = 'a_z'; cntr = cntr + 1;
-                header{cntr} = 'bz'; headerLatex{cntr} = 'b_z'; cntr = cntr + 1;
-                header{cntr} = 'bLz'; headerLatex{cntr} = 'b_{L,z}'; cntr = cntr + 1;
-                header{cntr} = 'BLz'; headerLatex{cntr} = 'B_{L,z}'; cntr = cntr + 1;
+                header{cntr} = ['aT', zs]; headerLatex{cntr} = ['a_{T', zs, '}']; cntr = cntr + 1;
+                header{cntr} = ['bT', zs]; headerLatex{cntr} = ['b_{T', zs, '}']; cntr = cntr + 1;
+                header{cntr} = ['bL', zs]; headerLatex{cntr} = ['b_{L', zs, '}']; cntr = cntr + 1;
+                header{cntr} = ['BL', zs]; headerLatex{cntr} = ['B_{L', zs, '}']; cntr = cntr + 1;
             end
 
             if (hasThermal_abcd)
                 % a_b_bL
-                header{cntr} = 'a'; headerLatex{cntr} = 'a'; cntr = cntr + 1;
-                header{cntr} = 'b'; headerLatex{cntr} = 'b'; cntr = cntr + 1;
+                ts = jNames{2};
+                header{cntr} = ['aT', ts]; headerLatex{cntr} = ['a_{T', ts, '}']; cntr = cntr + 1;
+                header{cntr} = ['bT', ts]; headerLatex{cntr} = ['b_{T', ts, '}']; cntr = cntr + 1;
                 if (hasTA)
-                    header{cntr} = 'bL'; headerLatex{cntr} = 'b_L'; cntr = cntr + 1;
+                    header{cntr} = ['bL', ts]; headerLatex{cntr} = ['b_{L', ts, '}']; cntr = cntr + 1;
                 end
             end
 
@@ -643,14 +650,26 @@ classdef IsoTIso
             hasTA = (obj.mode == 21);
             cntr = 1;
             %A_K_mu_muL
-            values(cntr) = obj.A_K_mu_muL(1); cntr = cntr + 1;
-            values(cntr) = obj.A_K_mu_muL(2); cntr = cntr + 1;
+            AK = obj.A_K_mu_muL(1);
+            Amu = obj.A_K_mu_muL(2);
+            values(cntr) = AK; cntr = cntr + 1;
+            values(cntr) = Amu; cntr = cntr + 1;
+            A11 = 0.5 * (AK + Amu);
+            A12 = 0.5 * (AK - Amu);
+            values(cntr) = A11; cntr = cntr + 1;
+            values(cntr) = A12; cntr = cntr + 1;
             if (hasTA)
                 values(cntr) = obj.A_K_mu_muL(3); cntr = cntr + 1;
             end
             %B_K_mu_muL
-            values(cntr) = obj.B_K_mu_muL(1); cntr = cntr + 1;
-            values(cntr) = obj.B_K_mu_muL(2); cntr = cntr + 1;
+            BK = obj.B_K_mu_muL(1);
+            Bmu = obj.B_K_mu_muL(2);
+            values(cntr) = BK; cntr = cntr + 1;
+            values(cntr) = Bmu; cntr = cntr + 1;
+            B11 = 0.5 * (BK + Bmu);
+            B12 = 0.5 * (BK - Bmu);
+            values(cntr) = B11; cntr = cntr + 1;
+            values(cntr) = B12; cntr = cntr + 1;
             if (hasTA)
                 values(cntr) = obj.B_K_mu_muL(3); cntr = cntr + 1;
             end
@@ -1259,7 +1278,8 @@ classdef IsoTIso
             vm = fs(1);
             vi = fs(2);
 
-            % muL is decoupled from the other 4 and is computed as follows
+            % muL is decoupled from the other 4 and is computed as follows,
+            % Ha 3.2.9
             delmuL = muLi - muLm;
             muL_star = muLm + vi * delmuL / (1.0 + 0.5 * vm * delmuL / muLm);
 
@@ -1298,15 +1318,15 @@ classdef IsoTIso
                 if (CCA_energies) % K_star already calculated
                     % K_star: Hi 2.14 (shown above)
                     dell = (li - lm);
-                    n_star = vi * ni + vm * nm - 2.0 * dell * dell* V_ene;
-                    l_star = vi * li + vm * lm + dell / delK * (K_star - Kv);
+                    n_star = vi * ni + vm * nm - 2.0 * dell * dell* V_ene; % Hi 2.13
+                    l_star = vi * li + vm * lm + dell / delK * (K_star - Kv); % Hi 2.2
     
                     U_ene = 2.0 * vi * vm  / (vi * invKm + vm * invKi + 1.0 / mum); % Hi 3.10
                     EL_star = vi * ELi + vm * ELm + 2.0 * delnuL * delnuL * U_ene; % Hi 2.11
                     nuL_star = 0.5 * l_star / K_star;
                 elseif (CCA_K) % K_star already calculated
                     dell = (li - lm);
-                    l_star = vi * li + vm * lm + dell / delK * (K_star - Kv);
+                    l_star = vi * li + vm * lm + dell / delK * (K_star - Kv); % Hi 2.2
                     delinvK = invKi - invKm;
                     invKv = vi * invKi + vm * invKm;
                     delKInv = invKv - 1.0 / K_star;

@@ -224,7 +224,7 @@ classdef IsoMeanField
             
             buf = fscanf(fid, '%s', 1);
             obj.num_inc = fscanf(fid, '%d', 1);
-            obj.num_mat = obj.num_mat;
+            obj.num_mat = obj.num_inc + 1;
             obj.pjs = cell(1, obj.num_mat);
             for j = 1:obj.num_mat
                 obj.pjs{j} = IsoTIso;
@@ -433,7 +433,7 @@ classdef IsoMeanField
             end
         end
 
-        function [As, Bs] = ComputeNormalizedConcentrations_AB_UseB(obj, para_0, fs)
+        function [As, Bs] = ComputeNormalizedConcentrations_AB_UseB(obj, para_0, fs, computeB)
             As = ones(obj.para_sz, obj.num_mat); % rows for K, mu, then HCL_likes
             Bs = As;
             K = para_0(1);
@@ -1334,7 +1334,8 @@ classdef IsoMeanField
             if ((nargin < 4) || (cIMax < 0))
                 cIMax = obj.cIMax;
             end
-            if (nargin < 3)
+            delcI = obj.delcI;
+            if ((nargin < 3) && (delcI <= 0))
                 delcI = 0.01 * cIMax;
             end
             if ((nargin < 5) || (maxNumIteration < 0))
