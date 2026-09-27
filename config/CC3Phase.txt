@@ -1,0 +1,39 @@
+# -1 for many values (0 for delC) -> defaults:
+#	cIMax	1
+#	delcI	0.01
+#	maxNumIteration	100
+#	relTol			1e-3
+
+#	mode:	
+#		3 	3D
+#		21 	plane strain
+#		22 	plane stress
+
+START
+cIMax	0.665
+delcI 	0.0
+maxNumIteration -1
+relTol -1.0
+compute_sigma_versionToo	0
+plot_limymyM		1
+plot_SCtype_sigma	0
+plot_mat_abs_skip_cI01	1
+
+plot_VoigtReuss		1
+plot_HS				1
+plot_DD_epsilon		1
+plot_DD_sigma		1
+plot_MT				1
+plot_SC				1
+plot_Diff			1
+
+mode 21
+hasThermal_abcd  1
+num_inc	2
+matrix_pars egEnu 4.13 0.357	thd3D	57.0	HCL_kappa	1.4	1.2	HCL_kappaL	1.4	1.2
+inclusions
+xi		parameters
+0.9		egEnu 40.0 0.2	eLEnu	230.0	0.256	eLmu	24.0	thd3D 7.0	thd3DL	0.5	HCL_kappa	1.0	1.2	HCL_kappaL	1.0	1.2
+0.1		egEnu 0.01 0.2	eLEnu	0.01	0.256	eLmu	0.01	thd3D 0.00001	thd3DL	0.00001 HCL_kappa	0.0001	0.0001	HCL_kappaL	0.0001	0.0001
+
+
